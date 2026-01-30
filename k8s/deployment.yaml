@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: configmap-secrets-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: configmap-secrets-demo
+  template:
+    metadata:
+      labels:
+        app: configmap-secrets-demo
+    spec:
+      containers:
+        - name: demo-app
+          # Replace the image with one you build and push, e.g. atulkamble/configmap-secrets-demo:latest
+          image: atuljkamble/configmap-secrets-demo:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+          env:
+            - name: PORT
+              value: "8080"

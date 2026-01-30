@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: configmap-secrets-demo-local
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: configmap-secrets-demo-local
+  template:
+    metadata:
+      labels:
+        app: configmap-secrets-demo-local
+    spec:
+      containers:
+        - name: demo-app
+          image: atuljkamble/configmap-secrets-demo:latest
+          imagePullPolicy: Never # Use local image; build the image on the node where kubelet can access it
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+          env:
+            - name: PORT
+              value: "8080"
