@@ -498,18 +498,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 This project is open source and available under the MIT License.
 
----
 
-## 👤 Author
-
-**Atul Kamble**
-- GitHub: [@atulkamble](https://github.com/atulkamble)
-- Docker Hub: [atuljkamble](https://hub.docker.com/u/atuljkamble)
-
----
-
-## ✅ Deployment Status
-
-Last successful deployment: October 10, 2025
-
-See [DEPLOYMENT-SUCCESS.md](./DEPLOYMENT-SUCCESS.md) for detailed deployment report.
